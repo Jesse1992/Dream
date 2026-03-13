@@ -1,0 +1,441 @@
+:root {
+  --paper-bg: #e4e2d6;
+  --ink-blue: #007ac2;
+  --ink-orange: #cf4e26;
+  --stroke-width: 1.5px;
+  --node-size: 6px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--paper-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Cutive Mono', monospace;
+  background-image:
+    linear-gradient(rgba(228, 226, 214, 0.9), rgba(228, 226, 214, 0.9)),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
+  color: var(--ink-blue);
+}
+
+/* 让根节点居中承载梦境布局 */
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.dream-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  padding: 24px 32px;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+}
+
+.tuner-assembly {
+  position: relative;
+  width: 400px;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.wireframe-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+path,
+circle,
+line,
+ellipse {
+  fill: none;
+  stroke: var(--ink-blue);
+  stroke-width: var(--stroke-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.dashed {
+  stroke-dasharray: 4, 4;
+}
+
+.node {
+  fill: var(--ink-blue);
+  stroke: none;
+}
+
+.eye-shape {
+  fill: var(--paper-bg);
+  stroke: var(--ink-blue);
+}
+
+.eye-iris {
+  fill: none;
+  stroke: var(--ink-blue);
+}
+
+.eye-pupil {
+  fill: var(--ink-blue);
+}
+
+.label-group {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.label-group-bottom {
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.label-main {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 24px;
+  color: var(--ink-orange);
+  letter-spacing: 2px;
+  position: absolute;
+  white-space: nowrap;
+}
+
+.label-data {
+  font-family: 'Cutive Mono', monospace;
+  font-size: 14px;
+  color: var(--ink-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: var(--paper-bg);
+  padding: 0 4px;
+}
+
+.value-display {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--ink-orange);
+  font-weight: 700;
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.interaction-zone {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  z-index: 10;
+  cursor: grab;
+  touch-action: none;
+}
+
+.interaction-zone:active {
+  cursor: grabbing;
+}
+
+.knob-assembly {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: 5;
+  transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.knob-ring {
+  position: absolute;
+  width: 60px;
+  height: 24px;
+  border: 1.5px solid var(--ink-blue);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px var(--paper-bg);
+}
+
+.decoration {
+  position: absolute;
+  color: var(--ink-orange);
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: bold;
+  font-size: 18px;
+  pointer-events: none;
+}
+
+.dream-panel {
+  max-width: 460px;
+  color: var(--ink-blue);
+  font-family: 'Zen Maru Gothic', sans-serif;
+  background: rgba(228, 226, 214, 0.9);
+  border-radius: 16px;
+  border: 1.5px solid rgba(0, 122, 194, 0.3);
+  box-shadow:
+    0 22px 40px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.5);
+  padding: 20px 22px 22px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.dream-title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  letter-spacing: 4px;
+}
+
+.dream-subtitle {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-family: 'Cutive Mono', monospace;
+}
+
+.dream-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.dream-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 120px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ink-blue);
+  padding: 10px 12px;
+  font-family: 'Cutive Mono', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  background: rgba(228, 226, 214, 0.95);
+  color: var(--ink-blue);
+  outline: none;
+}
+
+.dream-textarea::placeholder {
+  color: rgba(0, 122, 194, 0.6);
+}
+
+.dream-textarea:focus-visible {
+  border-color: var(--ink-orange);
+  box-shadow: 0 0 0 1px rgba(0, 122, 194, 0.25);
+  background: rgba(228, 226, 214, 1);
+}
+
+.dream-button {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  background: var(--ink-orange);
+  color: var(--paper-bg);
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease-out,
+    box-shadow 0.08s ease-out,
+    background 0.12s ease-out;
+}
+
+.dream-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+}
+
+.dream-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.dream-button:disabled {
+  background: rgba(207, 78, 38, 0.25); /* 橙色的灰 */
+  color: rgba(207, 78, 38, 0.8);
+  box-shadow: none;
+  cursor: default;
+}
+
+.dream-status {
+  margin: 8px 0 0;
+  font-size: 11px;
+  font-family: 'Cutive Mono', monospace;
+}
+
+.dream-status-error {
+  color: var(--ink-orange);
+}
+
+.dream-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(14px);
+}
+
+.dream-overlay-card {
+  max-width: 720px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: rgba(228, 226, 214, 0.98);
+  border-radius: 18px;
+  border: 1.5px solid rgba(0, 122, 194, 0.4);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.6);
+  padding: 20px 24px 18px;
+  box-sizing: border-box;
+  color: var(--ink-blue);
+  font-family: 'Zen Maru Gothic', sans-serif;
+}
+
+.dream-overlay-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.dream-overlay-tag {
+  font-family: 'Cutive Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.dream-overlay-title {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--ink-orange);
+}
+
+.dream-overlay-section {
+  margin-top: 12px;
+}
+
+.dream-overlay-section h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.dream-overlay-text {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.6;
+  font-family: 'Cutive Mono', monospace;
+}
+
+.dream-overlay-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.dream-button-secondary {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink-blue);
+  background: transparent;
+  color: var(--ink-blue);
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease-out,
+    box-shadow 0.08s ease-out,
+    background 0.12s ease-out;
+}
+
+.dream-button-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.18);
+}
+
+.dream-button-secondary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.dream-overlay-close {
+  margin-top: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dream-overlay-close-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid #ffffff;
+  position: relative;
+}
+
+.dream-overlay-close-icon::before,
+.dream-overlay-close-icon::after {
+  content: '';
+  position: absolute;
+  inset: 50%;
+  width: 14px;
+  height: 1px;
+  background: #ffffff;
+  transform-origin: center;
+}
+
+.dream-overlay-close-icon::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.dream-overlay-close-icon::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.dream-overlay-close:hover .dream-overlay-close-icon {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+
